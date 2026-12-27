@@ -6,13 +6,13 @@ import type { GeneratorConfigProps } from "@/utils/EquationsGenerator/schema";
 import { defaultConfig } from "@/utils/EquationsGenerator/defaultConfig";
 
 // Define types for state & actions
-interface MathStore {
+type MathState = {
   config: GeneratorConfigProps;
   setConfig: (config: GeneratorConfigProps) => void;
-}
+};
 
 // Create store using the curried form of `create`
-export const useMathStore = create<MathStore>()(
+export const useMathStore = create<MathState>()(
   persist(
     immer((set) => ({
       config: defaultConfig,
