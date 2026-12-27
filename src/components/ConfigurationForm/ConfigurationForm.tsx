@@ -11,10 +11,13 @@ import type { GeneratorConfigProps } from "@/utils/EquationsGenerator/schema";
 import { equationGeneratorConfigSchema } from "@/utils/EquationsGenerator/schema";
 import { useMathStore } from "@/store";
 
+import { SubtractionSlider } from "./parts/SubtractionSlider";
+
 export const ConfigurationForm = () => {
   const { config, setConfig } = useMathStore();
 
   const {
+    control,
     register,
     handleSubmit,
     formState: { errors },
@@ -31,7 +34,7 @@ export const ConfigurationForm = () => {
     <Container fixed sx={{ my: 4 }}>
       <form onSubmit={onSubmit}>
         <Grid container spacing={2}>
-          <Grid item xs={4}>
+          <Grid size={4}>
             <Input
               type="text"
               label="Liczba Równań"
@@ -40,7 +43,7 @@ export const ConfigurationForm = () => {
               helperText={errors.equationsAmount?.message}
             />
           </Grid>
-          <Grid item xs={4}>
+          <Grid size={4}>
             <Input
               type="text"
               label="Maksymalna wartość parametru"
@@ -49,7 +52,7 @@ export const ConfigurationForm = () => {
               helperText={errors.maxParameterValue?.message}
             />
           </Grid>
-          <Grid item xs={4}>
+          <Grid size={4}>
             <Input
               type="text"
               label="Ilość Parametrów"
@@ -58,13 +61,22 @@ export const ConfigurationForm = () => {
               helperText={errors.parametersAmount?.message}
             />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={8}>
+            <SubtractionSlider control={control} />
+          </Grid>
+          <Grid size={4}>
+            <FormControlLabel
+              control={<Switch {...register("isPossibleNegativeResult")} />}
+              label="Możliwość ujemnego wyniku"
+            />
+          </Grid>
+          <Grid size={12}>
             <FormControlLabel
               control={<Switch {...register("isParametersAmountStrict")} />}
               label="Stała liczba parametrów"
             />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Button type="submit" variant="outlined" fullWidth>
               Zatwierdź
             </Button>

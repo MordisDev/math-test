@@ -16,10 +16,10 @@ import {
 import { Equation } from "@/components/Equation";
 
 import type { Equation as EquationType } from "@/types/Equation";
-import { useMathStore } from "@/store";
 
 import { getEquations } from "@/utils/EquationsGenerator";
 import type { GeneratorConfigProps } from "@/utils/EquationsGenerator/schema";
+import { useMathStore } from "@/store";
 
 const generateEquationsList = (config: GeneratorConfigProps) => {
   return getEquations(config).map((equation, index) => ({
@@ -34,10 +34,10 @@ type MathTestProps = {
 };
 
 export default function MathTest({ generatedEquations }: MathTestProps) {
+  const { config } = useMathStore();
   const [equations, setEquations] = useState(generatedEquations ?? []);
   const [showResults, setShowResults] = useState(false);
   const setGlobalResults = useSetAtom(resultsAtom);
-  const { config } = useMathStore();
 
   const buttonFormatting: Partial<ButtonProps> = {
     size: "large",
@@ -65,22 +65,21 @@ export default function MathTest({ generatedEquations }: MathTestProps) {
   useEffect(() => {
     setEquations(generateEquationsList(config));
     setShowResults(false);
-    console.log("Config Change");
+    console.log("config changed", config);
   }, [config]);
 
   return (
     <Container fixed sx={{ my: 4 }}>
       <Card variant="outlined">
         <CardContent>
-          <Typography width="100%" variant="h4" align="center">
+          <Typography variant="h4" align="center">
             Wyniki: {showResults ? calculateResults() : "..."}
           </Typography>
           <Stack
             spacing={2}
             useFlexGap
             direction="row"
-            flexWrap="wrap"
-            marginBottom="2em"
+            sx={{ flexWrap: "wrap", marginBottom: "2em" }}
           >
             {equations?.map((props) => (
               <Equation
@@ -97,7 +96,7 @@ export default function MathTest({ generatedEquations }: MathTestProps) {
             </Button>
           ) : (
             <Button {...buttonFormatting} onClick={() => setShowResults(true)}>
-              Sprawdz wynik
+              Sprawdź wynik
             </Button>
           )}
         </CardContent>
